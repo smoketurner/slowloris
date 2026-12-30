@@ -33,7 +33,7 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@02cb101ec7c40f2c49e1d9714d64511d8e1b74de # master
         with:
-          toolchain: "1.98.1"
+          toolchain: "1.101.0"
           components: rustfmt, clippy
       # Cache the cargo registry and target dir; the aws-lc-rs C build dominates
       # a cold compile. Save only from main so a PR can't poison the cache.
@@ -67,7 +67,7 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@02cb101ec7c40f2c49e1d9714d64511d8e1b74de # master
         with:
-          toolchain: "1.98.1"
+          toolchain: "1.101.0"
           targets: ${{ matrix.target }}
       # Separate cache per target so the musl and darwin builds don't collide.
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2

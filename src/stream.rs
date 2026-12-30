@@ -85,7 +85,7 @@ impl Connector {
         sock.connect_timeout(&addr.into(), self.timeout)?;
         sock.set_read_timeout(Some(self.timeout))?;
         sock.set_write_timeout(Some(self.timeout))?;
-        sock.set_nodelay(true)?;
+        sock.set_tcp_nodelay(true)?;
         if let Some(sz) = self.recv_buffer {
             // Best effort: the kernel may clamp this to a floor.
             sock.set_recv_buffer_size(sz).ok();
