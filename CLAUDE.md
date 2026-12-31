@@ -35,4 +35,4 @@ Flow: `main.rs` parses `Args` → builds a `Target` → constructs an `Engine` �
 - **Dependency discipline.** Every dependency in `Cargo.toml` is pinned to an exact version (`=x.y.z`) with `default-features = false` and only needed features re-enabled. Each dep is attack surface — justify any addition.
 - **TLS is rustls + aws-lc-rs only** — never ring or OpenSSL. aws-lc-rs is also reused as the RNG entropy source, which is why there is no separate rand crate.
 - **Size-optimized release profile** (`opt-level = "z"`, `lto`, `codegen-units = 1`, `strip`, `panic = "abort"`) and `mimalloc` in hardened "secure" mode as the global allocator. `panic = "abort"` means no unwinding — don't write code that relies on catching panics.
-- Edition 2024, MSRV 1.98.1.
+- Edition 2024, MSRV 1.101.0.
